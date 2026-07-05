@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaiyanath Sha — QA Automation Engineer</title>
+<meta name="description" content="Kaiyanath Sha, QA Automation Engineer. Selenium, Python, CI/CD, API testing. Open to UK Skilled Worker sponsorship roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10121a;
+    --panel: #171a25;
+    --panel-2: #1d2130;
+    --border: #2a2e3f;
+    --text-primary: #e8eaf2;
+    --text-dim: #8b91a8;
+    --text-faint: #565c74;
+    --pass: #57f0c4;
+    --pass-dim: #2d6b5c;
+    --amber: #f2b84b;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(87,240,196,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(242,184,75,0.05), transparent 35%);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    margin-bottom: 28px;
+  }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--pass);
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+  .eyebrow::before{ content: "// "; color: var(--text-faint); }
+  h1{
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .role-line{
+    color: var(--text-dim);
+    font-size: 15.5px;
+    margin: 0;
+  }
+  .role-line strong{ color: var(--text-primary); font-weight: 600; }
+
+  /* ---------- Terminal ---------- */
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+    margin: 32px 0 36px;
+  }
+  .term-bar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot{ width: 10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#ff5f57; }
+  .dot.y{ background:#febc2e; }
+  .dot.g{ background:#28c840; }
+  .term-title{
+    margin-left: 8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+  .term-body{
+    padding: 22px 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    overflow-x: auto;
+  }
+  .term-body .cmd{ color: var(--text-primary); }
+  .term-body .cmd::before{ content:"$ "; color: var(--pass); }
+  .muted{ color: var(--text-faint); margin: 10px 0 4px; }
+
+  .test-row{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed transparent;
+  }
+  .test-name{ color: var(--text-dim); white-space: nowrap; }
+  .dots{
+    flex:1;
+    border-bottom: 1px dotted var(--border);
+    margin: 0 8px;
+    transform: translateY(-4px);
+  }
+  .status-link{
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--pass);
+    background: rgba(87,240,196,0.08);
+    border: 1px solid var(--pass-dim);
+    border-radius: 5px;
+    padding: 2px 10px;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .status-link:hover{
+    background: rgba(87,240,196,0.18);
+    transform: translateY(-1px);
+  }
+  .status-link:focus-visible{
+    outline: 2px solid var(--pass);
+    outline-offset: 2px;
+  }
+
+  .summary-line{
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--pass);
+  }
+  .summary-line span{ color: var(--text-faint); }
+
+  /* ---------- Summary card ---------- */
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 24px 22px;
+    margin-bottom: 24px;
+  }
+  .card h2{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .card p{
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* ---------- Skills ---------- */
+  .tags{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer .status{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--pass);
+    display:flex;
+    align-items:center;
+    gap: 6px;
+  }
+  footer .status::before{
+    content:"";
+    width: 7px; height:7px;
+    border-radius:50%;
+    background: var(--pass);
+    box-shadow: 0 0 8px var(--pass);
+  }
+  footer .location{
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 520px){
+    h1{ font-size: 27px; }
+    .term-body{ font-size: 12px; }
+    .test-name{ white-space: normal; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <p class="eyebrow">status: open to work</p>
+      <h1>Kaiyanath Sha</h1>
+      <p class="role-line"><strong>QA Automation Engineer</strong> — Selenium · Python · CI/CD · API Testing</p>
+    </header>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">kaiyanath@qa-portfolio — zsh</span>
+      </div>
+      <div class="term-body">
+        <p class="cmd">pytest run_profile.py -v</p>
+        <p class="muted">collected 5 items</p>
+
+        <div class="test-row">
+          <span class="test-name">test_github</span>
+          <span class="dots"></span>
+          <a class="status-link" href="https://github.com/Kaiyanath-sha" target="_blank" rel="noopener">PASSED</a>
+        </div>
+        <div class="test-row">
+          <span class="test-name">test_email</span>
+          <span class="dots"></span>
+          <a class="status-link" href="mailto:kaiyanath125@gmail.com">PASSED</a>
+        </div>
+        <div class="test-row">
+          <span class="test-name">test_linkedin</span>
+          <span class="dots"></span>
+          <a class="status-link" href="https://linkedin.com/in/kaiyanath-sha" target="_blank" rel="noopener">PASSED</a>
+        </div>
+        <div class="test-row">
+          <span class="test-name">test_resume</span>
+          <span class="dots"></span>
+          <a class="status-link" href="resume.pdf" target="_blank" rel="noopener">PASSED</a>
+        </div>
+        <div class="test-row">
+          <span class="test-name">test_phone</span>
+          <span class="dots"></span>
+          <a class="status-link" href="tel:+917204086940">PASSED</a>
+        </div>
+
+        <p class="summary-line">5 passed <span>in 0.42s ============================</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Summary</h2>
+      <p>5+ years testing across Telecom, Logistics, Retail, and Healthcare. Builds Python/Selenium automation frameworks from scratch, wires them into Jenkins/GitHub Actions CI, and validates APIs with Postman/Newman. Currently testing AI chatbot flows and integration chains at Netcracker. Based in Bengaluru — targeting QA Automation / SDET roles in the UK with visa sponsorship.</p>
+    </div>
+
+    <div class="card">
+      <h2>Core Stack</h2>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Selenium WebDriver</span>
+        <span class="tag">pytest</span>
+        <span class="tag">Postman / Newman</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Jira / Zephyr</span>
+        <span class="tag">AI / Chatbot Testing</span>
+      </div>
+    </div>
+
+    <footer>
+      <span class="status">tests passing — available for UK sponsorship roles</span>
+      <span class="location">Bengaluru, India</span>
+    </footer>
+
+  </div>
+</body>
+</html>
